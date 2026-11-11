@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamza Maqsood — AI Agents & Automation Engineer</title>
+<meta name="description" content="Hamza Maqsood designs and builds AI agents, content automation pipelines and the web apps that run them. Case studies, live products and research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --bg2:#f3f1ec; --panel:#ffffff; --line:#e6e3db; --line2:#d3cfc4;
+  --ink:#0f1115; --soft:#474c55; --muted:#868b93;
+  --accent:#2f45ff; --accent-dim:rgba(47,69,255,.10); --on-accent:#ffffff; --warn:#c46a00;
+  --deep:#0e1230;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 480px at 78% -8%,rgba(47,69,255,.09),transparent 62%),
+    linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 72px,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/72px 100%;
+  -webkit-mask-image:linear-gradient(#000,transparent 720px);mask-image:linear-gradient(#000,transparent 720px);opacity:.7}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--on-accent)}
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+.logo i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 12px var(--mono);font-style:normal}
+.nav nav{display:flex;align-items:center;gap:28px}
+.nav nav a{font-size:14px;color:var(--soft);text-decoration:none;transition:color .2s}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:var(--on-accent);box-shadow:0 8px 20px -8px rgba(47,69,255,.55)}
+.btn.primary:hover{background:#1f33e0}
+.btn.ghost{border:1px solid var(--line2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--soft)}
+.nav .btn{padding:9px 16px;font-size:13.5px;color:var(--on-accent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:96px 0 72px}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 10px;border:1px solid var(--line2);border-radius:999px;font-size:13px;color:var(--soft);background:var(--bg2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-dim);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px transparent}}
+h1{font:400 clamp(44px,6.6vw,84px)/1.0 var(--serif);letter-spacing:-.025em;margin:26px 0 24px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--accent)}
+.lead{font-size:18.5px;color:var(--soft);max-width:54ch;margin:0 0 34px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.run{background:var(--panel);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 rgba(15,17,21,.04),0 40px 80px -40px rgba(15,17,21,.28)}
+.run-top{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--muted)}
+.run-top b{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.run-top span{margin-left:8px}
+.run ol{list-style:none;margin:0;padding:8px 0}
+.run li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:11px 18px;font-size:14px}
+.run li + li{border-top:1px dashed var(--line)}
+.run li small{font:11.5px var(--mono);color:var(--muted)}
+.st{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px}
+.st.ok{background:var(--accent-dim);color:var(--accent)}
+.st.wait{background:rgba(196,106,0,.12);color:var(--warn)}
+.st.idle{border:1px solid var(--line2)}
+.run li.gate{background:rgba(196,106,0,.05)}
+.run li.gate small{color:var(--warn)}
+.run li.todo{color:var(--muted)}
+.run-foot{padding:12px 18px;border-top:1px solid var(--line);font:11.5px var(--mono);color:var(--muted)}
+
+/* strips */
+.strip{border-block:1px solid var(--line);background:var(--bg2)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;padding-block:20px}
+.strip span{font:13px var(--mono);color:var(--soft)}
+.strip .mono{margin-right:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stats div{padding:38px 28px 34px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:400 56px/1 var(--serif);letter-spacing:-.02em}
+.stats span{display:block;margin-top:10px;font-size:14px;color:var(--muted);max-width:22ch}
+
+/* sections */
+section{padding:112px 0 0}
+.head{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start;margin-bottom:52px}
+.head .mono{padding-top:16px}
+.head .mono::before{content:"";display:inline-block;width:18px;height:1px;background:var(--accent);vertical-align:middle;margin-right:10px}
+h2{font:400 clamp(34px,4.4vw,54px)/1.06 var(--serif);letter-spacing:-.02em;margin:0;max-width:20ch;text-wrap:balance}
+.head p{color:var(--soft);margin:16px 0 0;max-width:56ch;font-size:17px}
+
+/* services */
+.svc{border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:200px 1fr 1fr;gap:32px;padding:34px 0;border-bottom:1px solid var(--line);transition:background .25s}
+.svc-row:hover{background:linear-gradient(90deg,transparent,var(--bg2) 30%,transparent)}
+.svc-row .n{font:13px var(--mono);color:var(--accent)}
+.svc-row h3{font:400 30px/1.15 var(--serif);margin:0 0 10px}
+.svc-row p{margin:0;color:var(--soft);max-width:44ch}
+.svc-row ul{margin:0;padding:0;list-style:none;font-size:14.5px;color:var(--soft)}
+.svc-row li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.svc-row li:last-child{border:0}
+.svc-row li::before{content:"→";color:var(--accent);margin-right:10px}
+
+/* case studies */
+.case{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel);margin-bottom:24px}
+.case:nth-of-type(even) .case-body{order:2}
+.case-body{padding:44px}
+.case-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.idx{font:13px var(--mono);color:var(--accent);margin-right:6px}
+.tag{font:11.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--soft)}
+.case h3{font:400 40px/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 12px}
+.case .one{color:var(--soft);font-size:17px;margin:0 0 28px;max-width:44ch}
+.kv{display:grid;grid-template-columns:92px 1fr;gap:10px 18px;font-size:15px;margin:0}
+.kv dt{font:11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.kv dd{margin:0;color:var(--soft)}
+.kv dd strong{color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.chip{font:12px var(--mono);padding:5px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:20px;margin-top:26px}
+.links a{font-size:14.5px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
+.links a:hover{color:var(--accent)}
+.case-vis{background:
+    radial-gradient(420px 260px at 70% 10%,rgba(47,69,255,.07),transparent 70%),
+    linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 100%,var(--bg2);
+  border-left:1px solid var(--line);padding:44px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.case:nth-of-type(even) .case-vis{border-left:0;border-right:1px solid var(--line)}
+.vis-cap{font:11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.flow{display:flex;flex-direction:column;gap:0}
+.node{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:12px 16px;font-size:14.5px;margin-bottom:22px}
+.node:last-child{margin-bottom:0}
+.node:not(:last-child)::after{content:"";position:absolute;left:26px;bottom:-23px;height:22px;width:1px;background:var(--line2)}
+.node small{font:11px var(--mono);color:var(--muted);white-space:nowrap}
+.node.hl{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-dim)}
+.node.hl small{color:var(--accent)}
+.node.gate{border-style:dashed;border-color:var(--warn)}
+.node.gate small{color:var(--warn)}
+.fan{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:22px;position:relative}
+.fan .node{margin:0}.fan .node::after{display:none}
+.fan.three{grid-template-columns:repeat(3,1fr)}
+.fan.four{grid-template-columns:repeat(4,1fr)}
+.fan .node{justify-content:center;font-size:13px;padding:10px 8px;text-align:center}
+
+/* visuals */
+.shot{border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(15,17,21,.35)}
+.shot-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.shot-bar b{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.shot-bar span{margin-left:10px;font:11px var(--mono);color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot img{display:block;width:100%;height:auto}
+.slides{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slide{aspect-ratio:4/5;border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line2);background:linear-gradient(160deg,#ffffff,#f1efe9)}
+.slide.a{background:linear-gradient(160deg,#3f55ff,#1b2bb8);border-color:transparent;color:#fff}
+.slide i{font:10px var(--mono);font-style:normal;opacity:.7}
+.slide strong{font:400 19px/1.05 var(--serif)}
+.slide u{display:block;height:5px;border-radius:3px;background:currentColor;opacity:.22;margin-top:5px;text-decoration:none}
+.slide u:last-child{width:60%}
+.feature{display:grid;grid-template-columns:.8fr 1.2fr;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel);margin-top:24px}
+.feature .case-body{display:flex;flex-direction:column;justify-content:center}
+.feature h3{font:400 34px/1.05 var(--serif);margin:0 0 12px}
+.feature p{color:var(--soft);margin:0}
+.feature .pic{padding:36px 36px 0;background:var(--bg2);border-left:1px solid var(--line);display:flex;align-items:flex-end}
+.feature .shot{border-bottom:0;border-radius:12px 12px 0 0;max-height:360px}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
+
+/* compact cards + table */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mini{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:36px}
+.mini h3{font:400 30px/1.1 var(--serif);margin:0 0 10px}
+.mini p{color:var(--soft);margin:0 0 20px}
+.mini ul{margin:0;padding:0;list-style:none;font-size:14.5px;color:var(--soft)}
+.mini li{padding:8px 0;border-top:1px dashed var(--line)}
+.mini li::before{content:"→";color:var(--accent);margin-right:10px}
+.proof{margin-top:20px;padding:14px 16px;border-left:2px solid var(--accent);background:var(--bg2);font-size:14.5px;color:var(--soft);border-radius:0 8px 8px 0}
+.list{margin-top:72px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr 220px 90px;gap:32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .2s,background .2s}
+a.row:hover{background:var(--bg2);padding-inline:14px}
+.row h4{margin:0;font:500 16px var(--sans)}
+.row p{margin:0;color:var(--soft);font-size:14.5px}
+.row .mono{text-transform:none;letter-spacing:0;font-size:12px}
+.row em{font-style:normal;font-size:14px;color:var(--accent);text-align:right}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel)}
+.step{padding:34px 28px;border-left:1px solid var(--line)}
+.step:first-child{border-left:0}
+.step .n{font:13px var(--mono);color:var(--accent)}
+.step h3{font:400 26px/1.15 var(--serif);margin:36px 0 10px}
+.step p{margin:0;color:var(--soft);font-size:14.5px}
+
+/* research */
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.res a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:32px;background:var(--panel);transition:border-color .2s,transform .2s}
+.res a:hover{border-color:var(--line2);transform:translateY(-3px)}
+.res b{display:block;font:400 60px/1 var(--serif);color:var(--accent);letter-spacing:-.02em}
+.res h3{font:500 17px var(--sans);margin:22px 0 8px}
+.res p{margin:0;color:var(--soft);font-size:14.5px}
+.creds{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-top:56px;border-top:1px solid var(--line)}
+.creds > div{display:contents}
+.creds dt,.creds dd{padding:20px 0;border-bottom:1px solid var(--line);margin:0}
+.creds dt{font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:24px}
+.creds dd{color:var(--soft)}
+.creds dd strong{color:var(--ink);font-weight:500}
+
+/* cta + footer */
+.cta{margin:112px 0 0;border:1px solid var(--line2);border-radius:28px;padding:88px 44px;text-align:center;
+  background:radial-gradient(700px 340px at 50% 0%,rgba(91,110,255,.45),transparent 70%),var(--deep);border-color:var(--deep);color:#fff}
+.cta p{color:#c3c8e6!important}
+.cta .pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#dfe3ff}
+.cta .btn.primary{background:#fff;color:var(--deep);box-shadow:none}
+.cta .btn.ghost{border-color:rgba(255,255,255,.3);color:#fff}
+.cta .dot{background:#8fa0ff;box-shadow:0 0 0 4px rgba(143,160,255,.2)}
+.cta h2{max-width:16ch;margin:18px auto 18px;font-size:clamp(40px,5.6vw,72px)}
+.cta p{color:var(--soft);max-width:52ch;margin:0 auto 34px;font-size:17px}
+.cta .hero-cta{justify-content:center}
+footer{margin-top:72px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding-block:28px;font-size:13.5px;color:var(--muted)}
+footer a{color:var(--soft);text-decoration:none;margin-left:22px}
+footer a:hover{color:var(--ink)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.dot{animation:none}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding:64px 0 56px;gap:40px}
+  .head,.svc-row{grid-template-columns:1fr;gap:14px}
+  .head .mono{padding-top:0}
+  .case{grid-template-columns:1fr}
+  .case:nth-of-type(even) .case-body{order:0}
+  .case-vis,.case:nth-of-type(even) .case-vis{border:0;border-top:1px solid var(--line)}
+  .case-body,.case-vis{padding:30px 24px}
+  .duo,.res,.feature{grid-template-columns:1fr}
+  .feature .pic{border:0;border-top:1px solid var(--line);padding:24px 24px 0}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){border-left:0}.step:nth-child(n+3){border-top:1px solid var(--line)}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div{padding:26px 20px}.stats div:nth-child(odd){border-left:0;padding-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .row{grid-template-columns:1fr auto;gap:6px 16px}
+  .row p,.row .mono{grid-column:1/-1}
+  .row em{grid-row:1;grid-column:2}
+  .creds{grid-template-columns:1fr;gap:0}
+  .creds dt{border:0;padding-bottom:0}.creds dd{padding-top:6px}
+  section{padding-top:80px}
+  .nav nav a:not(.btn){display:none}
+  .cta{padding:60px 22px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .steps{grid-template-columns:1fr}.step{border-left:0;border-top:1px solid var(--line)}.step:first-child{border-top:0}
+  .step h3{margin-top:16px}
+  .fan.four{grid-template-columns:1fr 1fr}
+  .case h3{font-size:32px}
+  .stats b{font-size:44px}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><i>HM</i>Hamza Maqsood</a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#research">Research</a>
+    <a class="btn primary" href="#contact">Start a project</a>
+  </nav>
+</div></header>
+
+<main id="top">
+
+<div class="wrap hero">
+  <div>
+    <span class="pill"><span class="dot"></span>Available for new projects · Lahore, PK</span>
+    <h1>AI agents that do the repetitive work, <em>with you in control.</em></h1>
+    <p class="lead">I design and build agents and automation pipelines for content, research and operations, along with the web apps that run them. Every system ships with human review steps, a test suite and a handover document.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#contact">Start a project →</a>
+      <a class="btn ghost" href="#work">View selected work</a>
+    </div>
+  </div>
+  <aside class="run" aria-label="Illustration of an agent pipeline run">
+    <div class="run-top"><b></b><b></b><b></b><span>pipeline · video-agent</span></div>
+    <ol>
+      <li><span class="st ok">✓</span>Research topic and keywords<small>strategy agent</small></li>
+      <li><span class="st ok">✓</span>Write script<small>script agent</small></li>
+      <li class="gate"><span class="st wait">!</span>Waiting for your approval<small>human gate</small></li>
+      <li class="todo"><span class="st idle"></span>Narration and video assembly<small>production agent</small></li>
+      <li class="todo"><span class="st idle"></span>Title, tags and thumbnail<small>SEO agent</small></li>
+      <li class="todo"><span class="st idle"></span>Schedule upload<small>publishing agent</small></li>
+    </ol>
+    <div class="run-foot">Illustration: how an approval gate pauses a run</div>
+  </aside>
+</div>
+
+<div class="strip"><div class="wrap">
+  <span class="mono">Builds with</span>
+  <span>Claude API</span><span>OpenAI</span><span>Gemini</span><span>Python</span><span>TypeScript</span><span>Next.js</span><span>FastAPI</span><span>Postgres</span><span>Stripe</span><span>Playwright</span><span>PyTorch</span>
+</div></div>
+
+<div class="wrap">
+  <div class="stats">
+    <div><b>8</b><span>products and client systems built end to end</span></div>
+    <div><b>30+</b><span>public repositories on GitHub</span></div>
+    <div><b>2</b><span>live products you can try today</span></div>
+    <div><b>1</b><span>conference abstract published, NBC 2026</span></div>
+  </div>
+</div>
+
+<section id="services"><div class="wrap">
+  <div class="head rv"><span class="mono">Services</span><div>
+    <h2>Four things I build, each backed by shipped work.</h2>
+  </div></div>
+  <div class="svc">
+    <div class="svc-row rv"><span class="n">01</span><div><h3>Content and social automation</h3><p>Agents that draft, quality-check, schedule and publish posts, carousels and videos, with an approval step before anything goes live.</p></div>
+      <ul><li>Brand-aware generation</li><li>Review and approval queue</li><li>Scheduling and multi-platform publishing</li><li>Lead tracking and analytics</li></ul></div>
+    <div class="svc-row rv"><span class="n">02</span><div><h3>Multi-agent workflows</h3><p>Pipelines where specialised agents hand work to each other, with checkpoints so a long job resumes instead of restarting.</p></div>
+      <ul><li>Agent roles and hand-offs</li><li>Human approval gates</li><li>Resumable jobs</li><li>Monitoring dashboard</li></ul></div>
+    <div class="svc-row rv"><span class="n">03</span><div><h3>AI assistants over your documents</h3><p>Search, summarise and chat over papers and PDFs, with answers that cite the page they came from.</p></div>
+      <ul><li>Document ingestion and search</li><li>Cited answers</li><li>Accounts, credits and billing</li><li>Admin console</li></ul></div>
+    <div class="svc-row rv"><span class="n">04</span><div><h3>Business web apps</h3><p>Booking, customer accounts, payments, CRM and back offices for small businesses, built to be handed over and maintained.</p></div>
+      <ul><li>Customer portal</li><li>Staff admin and roles</li><li>Payments and invoices</li><li>Deployment and handover docs</li></ul></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="head rv"><span class="mono">Selected work</span><div>
+    <h2>Case studies</h2>
+    <p>The problem, what I built, and the evidence that it works.</p>
+  </div></div>
+
+  <article class="case rv">
+    <div class="case-body">
+      <div class="case-meta"><span class="idx">01</span><span class="tag">Client project</span><span class="tag">AI agent</span></div>
+      <h3>Carousel Agent</h3>
+      <p class="one">An internal agent that writes and posts on-brand carousels to LinkedIn, Instagram, X and Threads.</p>
+      <dl class="kv">
+        <dt>Problem</dt><dd>Producing consistent, on-brand carousels for four platforms by hand took time the team did not have.</dd>
+        <dt>Built</dt><dd>Generation with Claude and an automatic quality score, a review flow, four posting modes, tracked lead links with capture pages, analytics and team roles.</dd>
+        <dt>Evidence</dt><dd><strong>59 end-to-end, 47 security and 18 regression tests</strong> passing at handover.</dd>
+      </dl>
+      <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Claude API</span><span class="chip">Postgres</span><span class="chip">Stripe</span><span class="chip">Playwright</span></div>
+    </div>
+    <div class="case-vis">
+      <span class="vis-cap">Output · illustration</span>
+      <div class="slides" aria-hidden="true">
+        <div class="slide a"><i>01 / 06</i><div><strong>Five signs your content needs a system</strong></div></div>
+        <div class="slide"><i>02 / 06</i><div><strong>Start with one rule</strong><u></u><u></u><u></u></div></div>
+        <div class="slide"><i>03 / 06</i><div><strong>Then measure it</strong><u></u><u></u><u></u></div></div>
+      </div>
+      <span class="vis-cap" style="margin-top:10px">How it works</span>
+      <div class="flow">
+        <div class="node">Brief and brand rules<small>input</small></div>
+        <div class="node hl">Generate carousel<small>Claude</small></div>
+        <div class="node">Quality score<small>auto QA</small></div>
+        <div class="node gate">Review and approve<small>human</small></div>
+        <div class="fan four"><div class="node">LinkedIn</div><div class="node">Instagram</div><div class="node">X</div><div class="node">Threads</div></div>
+        <div class="node">Lead links and analytics<small>tracking</small></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case rv">
+    <div class="case-body">
+      <div class="case-meta"><span class="idx">02</span><span class="tag">Open source</span><span class="tag">Multi-agent</span></div>
+      <h3>YouTube Automation Agent</h3>
+      <p class="one">A self-hosted system that takes a video from research to scheduled upload.</p>
+      <dl class="kv">
+        <dt>Problem</dt><dd>Running a channel means research, scripting, narration, editing, thumbnails and SEO for every single video.</dd>
+        <dt>Built</dt><dd>Seven specialised agents with approval gates between stages, FFmpeg video assembly, a dashboard, and checkpoints so a failed job resumes where it stopped.</dd>
+        <dt>Evidence</dt><dd><strong>Full source is public</strong> under the MIT licence.</dd>
+      </dl>
+      <div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span><span class="chip">OpenAI</span><span class="chip">Gemini</span><span class="chip">Replicate</span><span class="chip">FFmpeg</span></div>
+      <div class="links"><a href="https://github.com/Hamza-Maqsood1/youtube-automation-agent">View source on GitHub ↗</a></div>
+    </div>
+    <div class="case-vis">
+      <span class="vis-cap">Seven agents, one pipeline</span>
+      <div class="flow">
+        <div class="node hl">Strategy<small>agent 1</small></div>
+        <div class="node">Script<small>agent 2</small></div>
+        <div class="node gate">Approval gate<small>human</small></div>
+        <div class="fan three"><div class="node">Thumbnail</div><div class="node">SEO</div><div class="node">Production</div></div>
+        <div class="node">Publishing<small>agent 6</small></div>
+        <div class="node">Analytics<small>agent 7</small></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case rv">
+    <div class="case-body">
+      <div class="case-meta"><span class="idx">03</span><span class="tag">Own product</span><span class="tag">AI SaaS</span></div>
+      <h3>Scholaria</h3>
+      <p class="one">An AI research assistant for students and researchers working with academic papers.</p>
+      <dl class="kv">
+        <dt>Problem</dt><dd>Finding, reading and citing papers is slow, and general chatbots invent references.</dd>
+        <dt>Built</dt><dd>Multi-source paper search, summaries and chat over uploaded PDFs with page citations, a writing assistant that cites real papers, subscriptions and an admin console.</dd>
+        <dt>Evidence</dt><dd><strong>280-test backend suite</strong> with CI. The earlier prototype is live on Hugging Face.</dd>
+      </dl>
+      <div class="chips"><span class="chip">FastAPI</span><span class="chip">Postgres</span><span class="chip">Redis</span><span class="chip">Groq · LLaMA 3.3</span><span class="chip">Supabase</span><span class="chip">Paddle</span><span class="chip">Docker</span></div>
+      <div class="links"><a href="https://hamzia-scholar-ai.hf.space">Prototype demo ↗</a><a href="https://github.com/Hamza-Maqsood1/scholar-ai">Prototype source ↗</a></div>
+    </div>
+    <div class="case-vis">
+      <div class="shot">
+        <div class="shot-bar"><b></b><b></b><b></b><span>hamzia-scholar-ai.hf.space</span></div>
+        <img src="img/scholar-proto.png" alt="Screenshot of the Scholar AI prototype landing page" loading="lazy" width="1440" height="900">
+      </div>
+      <span class="vis-cap" style="margin-top:10px">From question to cited answer</span>
+      <div class="flow">
+        <div class="node">Question or uploaded PDF<small>input</small></div>
+        <div class="fan"><div class="node">OpenAlex</div><div class="node">Semantic Scholar</div></div>
+        <div class="node hl">Summarise and answer<small>LLM</small></div>
+        <div class="node">Page-level citations<small>grounding</small></div>
+        <div class="node">Reference list and PDF export<small>output</small></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case rv">
+    <div class="case-body">
+      <div class="case-meta"><span class="idx">04</span><span class="tag">SaaS platform</span><span class="tag">AI agent</span></div>
+      <h3>Slidecast</h3>
+      <p class="one">A multi-tenant carousel platform where each customer gets their own brand kit, content pipeline and billing.</p>
+      <dl class="kv">
+        <dt>Problem</dt><dd>A single-company content agent does not scale to many customers with different brands and plans.</dd>
+        <dt>Built</dt><dd>Brand kits that drive generation with Claude, approval and scheduling, publishing to Instagram and LinkedIn, Stripe plans with a 7-day trial, and an admin console.</dd>
+        <dt>Evidence</dt><dd><strong>28 end-to-end and 19 regression tests</strong> passing.</dd>
+      </dl>
+      <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Claude API</span><span class="chip">Supabase</span><span class="chip">Stripe</span><span class="chip">Resend</span></div>
+    </div>
+    <div class="case-vis">
+      <span class="vis-cap">One platform, many brands</span>
+      <div class="flow">
+        <div class="fan three"><div class="node">Brand kit A</div><div class="node">Brand kit B</div><div class="node">Brand kit C</div></div>
+        <div class="node hl">Generate per brand<small>Claude</small></div>
+        <div class="node gate">Approve and schedule<small>human</small></div>
+        <div class="fan"><div class="node">Instagram</div><div class="node">LinkedIn</div></div>
+        <div class="node">Plans, trial and billing<small>Stripe</small></div>
+      </div>
+    </div>
+  </article>
+
+  <div class="duo">
+    <article class="mini rv">
+      <div class="case-meta"><span class="idx">05</span><span class="tag">Client project</span><span class="tag">Web app</span></div>
+      <h3>Auto Workshop Management System</h3>
+      <p>Website and workshop management for an independent car workshop.</p>
+      <ul><li>Four-step online booking</li><li>Customer accounts with garage, jobs and invoices</li><li>Shop with checkout and several payment options</li><li>Staff admin, PDF invoices and email notifications</li></ul>
+      <div class="proof">Demo deployment loaded with 38 real repair jobs from the workshop's log. Walkthrough on request.</div>
+      <div class="chips"><span class="chip">Next.js</span><span class="chip">Payload CMS</span><span class="chip">Postgres</span><span class="chip">Playwright</span></div>
+    </article>
+    <article class="mini rv">
+      <div class="case-meta"><span class="idx">06</span><span class="tag">Client project</span><span class="tag">Back office</span></div>
+      <h3>Multi-Company Staff Hub</h3>
+      <p>Public website and internal back office for a group of six companies.</p>
+      <ul><li>Six company pages with live unit availability</li><li>Customer accounts with payment schedules and receipts</li><li>CRM, inventory, construction, finance and support modules</li><li>Role-based access, rate limiting and scrypt hashing</li></ul>
+      <div class="proof">Runs on the Python standard library and SQLite, so it is cheap to host and simple to maintain.</div>
+      <div class="chips"><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">HTML · CSS · JS</span><span class="chip">nginx</span></div>
+    </article>
+  </div>
+
+  <article class="feature rv">
+    <div class="case-body">
+      <div class="case-meta"><span class="idx">07</span><span class="tag">Own product</span><span class="tag">Live</span></div>
+      <h3>ClacWise</h3>
+      <p>16 free money calculators for loans, mortgages, salary and tax, with a 74-post blog. Everything runs in the browser, with no sign-up.</p>
+      <div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span></div>
+      <div class="links"><a href="https://clacwise.com">Visit clacwise.com ↗</a></div>
+    </div>
+    <div class="pic"><div class="shot">
+      <div class="shot-bar"><b></b><b></b><b></b><span>clacwise.com</span></div>
+      <img src="img/clacwise.png" alt="Screenshot of the ClacWise home page showing its calculators" loading="lazy" width="1440" height="900">
+    </div></div>
+  </article>
+
+  <div class="list rv">
+    <div class="row"><h4>Elhanwear</h4><p>14 fashion and wardrobe tools, from size converters to a capsule planner.</p><span class="mono">Next.js · Tailwind</span><em></em></div>
+    <a class="row" href="https://github.com/Hamza-Maqsood1/gemini-chatbot-agent"><h4>Gemini Chatbot Agent</h4><p>Context-aware chatbot with saved conversation history.</p><span class="mono">Python · Gemini · Chainlit</span><em>Source ↗</em></a>
+    <a class="row" href="https://github.com/Hamza-Maqsood1/Smart-Email-Agent"><h4>Smart Email Agent</h4><p>Classifies incoming email into categories through a chat interface.</p><span class="mono">Python · scikit-learn · NLTK</span><em>Source ↗</em></a>
+    <a class="row" href="https://github.com/Hamza-Maqsood1/Study-Planner-Agent"><h4>Study Planner Agent</h4><p>Builds time-blocked schedules from subjects, hours and priorities.</p><span class="mono">Python · NumPy · Chainlit</span><em>Source ↗</em></a>
+    <a class="row" href="https://github.com/Hamza-Maqsood1/IoT_Healthcare_Security"><h4>IoT Healthcare Security</h4><p>Intrusion detection trained on 136,665 traffic records, with SHAP explanations.</p><span class="mono">scikit-learn · SHAP</span><em>Source ↗</em></a>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="head rv"><span class="mono">Process</span><div>
+    <h2>How a project runs</h2>
+    <p>You see working software early, and you own everything at the end.</p>
+  </div></div>
+  <div class="steps rv">
+    <div class="step"><span class="n">01</span><h3>Map the workflow</h3><p>We walk through the manual process as it is today and agree which steps to automate and where a human must sign off.</p></div>
+    <div class="step"><span class="n">02</span><h3>Prototype</h3><p>A thin working version of the core loop, on your real inputs, so we can judge output quality before building around it.</p></div>
+    <div class="step"><span class="n">03</span><h3>Build and test</h3><p>The full system with approval gates, accounts and billing where needed, covered by end-to-end and regression tests.</p></div>
+    <div class="step"><span class="n">04</span><h3>Handover</h3><p>Deployment, source code and a written handover document, so your team can run and extend it without me.</p></div>
+  </div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <div class="head rv"><span class="mono">Research</span><div>
+    <h2>The machine learning behind the engineering.</h2>
+  </div></div>
+  <div class="res rv">
+    <a href="https://github.com/Hamza-Maqsood1/Early-Detection-and-Classification-of-Diabetic-Retinopathy"><b>95.95%</b><div class="bar"><i style="width:95.95%"></i></div><h3>Diabetic retinopathy grading</h3><p>Validation accuracy on 7-class severity grading with MobileNetV2 and transfer learning.</p></a>
+    <a href="https://github.com/Hamza-Maqsood1/Adapting-CLIP-Embeddings-for-Visual-Semantic-Similarity"><b>91.9%</b><div class="bar"><i style="width:91.9%"></i></div><h3>CLIP visual-semantic similarity</h3><p>Validation accuracy adapting CLIP embeddings with hard negative sampling and focal loss.</p></a>
+    <a href="https://github.com/Hamza-Maqsood1/Meme-Humor-Classification-ResNet18"><b>NBC ’26</b><h3>Published conference abstract</h3><p>Vision-only deep learning baseline for meme-based humor classification. Namal Business Conference, Technology &amp; Innovation track.</p></a>
+  </div>
+  <dl class="creds rv">
+    <div><dt>Education</dt><dd><strong>BS Artificial Intelligence</strong>, University of Management &amp; Technology, Lahore · 2022–2026</dd></div>
+    <div><dt>Focus areas</dt><dd>Computer vision, multimodal learning, explainable AI, LLM agents</dd></div>
+    <div><dt>Toolkit</dt><dd>Python, TypeScript, Next.js, FastAPI, Claude, OpenAI and Gemini APIs, PyTorch, TensorFlow, Postgres, Stripe, Playwright, Docker</dd></div>
+  </dl>
+</div></section>
+
+<div class="wrap" id="contact">
+  <div class="cta rv">
+    <span class="pill"><span class="dot"></span>Taking on new projects</span>
+    <h2>Have a workflow you want automated?</h2>
+    <p>Tell me what the manual process looks like today. I'll reply with what can be automated, how long it would take and what it would cost.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/hamza-maqsood1">Message me on LinkedIn →</a>
+      <a class="btn ghost" href="https://github.com/Hamza-Maqsood1">See my GitHub</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Hamza Maqsood · AI Agents &amp; Automation · Lahore, Pakistan</span>
+  <span><a href="https://www.linkedin.com/in/hamza-maqsood1">LinkedIn</a><a href="https://github.com/Hamza-Maqsood1">GitHub</a><a href="#top">Back to top ↑</a></span>
+</div></footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
